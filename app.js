@@ -38,7 +38,7 @@ function draw(){
 <p class="in">वरील प्रमाणे माझे रक्त नातेसंबंधातील वंशावळी ही ${w[1]} ${c} या जातीचे जात प्रमाणपत्र तयार करून मिळणे करीता हे शपथपत्र देत आहे.</p>
 <p class="in">करीता हे रक्त नातेसंबंधातील वंशावळी बाबत शपथपत्र लिहुन दिले असून यामध्ये दर्शविलेली वंशावळ ही सत्य व बरोबर असून यामध्ये काही असत्य आढळुन आल्यास त्यास मी भा.द.बी. संहिता कलम 199 / 200 नुसार होणाऱ्या कायदेशीर कार्यवाहीस्तव पात्र राहील.</p>
 <p class="in">करीता हे रक्तनातेसंबंधातील वंशावळी बाबतचे हे शपथपत्र.</p>
-<div class="ft"><div>ठिकाण :- ${esc(d.place)}<br>दिनांक :- ${esc(d.date)}</div><div>प्रतिज्ञक<br>${esc(d.name)}</div></div>`;page2(d)}
+<div class="ft"><div>ठिकाण :- ${esc(d.place)}<br>दिनांक :- ${esc(d.date)}</div><div>प्रतिज्ञक<br>${esc(d.name)}</div></div>`;page2(d);fit()}
 const RG=[["वरची पिढी",["पणजोबा","पंजोबा","आजोबा","चु. आजोबा","चु.चु. आजोबा"]],["वडिलांची पिढी",["वडील","आई","चुलते","चु. चुलते","आत्या"]],["प्रमाणपत्र धारकाची पिढी",["स्वतः","भाऊ","बहीण","चुलत भाऊ","चुलत बहीण","चु.चु. भाऊ","चु.चु. बहीण"]],["खालची पिढी",["मुलगा","मुलगी","पुतण्या"]]];
 const ALLR=RG.flatMap(g=>g[1]);
 function paths(){const m={};(function f(n,p){m[n.id]=p.concat(n);n.ch.forEach(c=>f(c,m[n.id]))})(cur.tree,[]);return m}
@@ -56,6 +56,11 @@ function auto(n,PM,H){if(!H||n===H)return"";const ph=PM[H.id],px=PM[n.id];let l=
 function many(arr,at){const v=prompt("नावे स्वल्पविरामाने (उदा. शकील, महंमद, जमील)");if(!v)return;arr.splice(at==null?arr.length:at,0,...v.split(",").map(x=>x.trim()).filter(Boolean).map(x=>N(x,"")));buildEd();draw()}
 function tpl(){const k=(a=[],o={})=>Object.assign(N(),{ch:a},o);return k([k([k([k([],{f:1}),k(),k([],{h:true})]),k([k(),k()]),k()]),k([k([k([],{f:1})])])],{bold:true})}
 function wr(){const d=cur.d,w=[];if(!d.name)w.push("प्रतिज्ञकाचे नाव नाही");if(!d.caste)w.push("जात लिहिली नाही");if(!CT.H)w.push("प्रमाणपत्र धारक निवडला नाही");if(!d.age)w.push("प्रतिज्ञकाचे वय / जन्म वर्ष नाही");let e=0;(function f(n){if(!n.name.trim())e++;n.ch.forEach(f)})(cur.tree);if(e)w.push(e+" व्यक्तींची नावे रिकामी");return w}
+function fit(){
+ const d=cur.d,pg=$("pg"),tw=pg.querySelector(".tw"),tr=tw&&tw.querySelector(".tree");if(!tr)return;
+ const t=h("div",{style:"position:absolute;visibility:hidden;height:100mm"});document.body.append(t);const pm=t.offsetHeight/100;t.remove();
+ const lim=((d.paper=="L"?356:297)-3)*pm,bad=()=>pg.lastElementChild.getBoundingClientRect().bottom-pg.getBoundingClientRect().top+14*pm>lim||tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
+ let s=+d.scale||1;while(bad()&&s>.3){s=Math.round((s-.03)*100)/100;tw.style.setProperty("--s",s)}}
 function page2(d){
  const pv=$("pv").style,L=d.paper=="L";pv.setProperty("--mt",(+d.mt||14)+"mm");pv.setProperty("--pw",L?"216mm":"210mm");pv.setProperty("--ph",L?"356mm":"297mm");
  $("ps").textContent="@page{size:"+(L?"216mm 356mm":"A4")+";margin:0}";
