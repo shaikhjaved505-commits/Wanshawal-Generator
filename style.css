@@ -32,4 +32,18 @@ button.g{background:#fff;color:#0b4f8a}button.r{background:#fff;color:#b00;borde
 .tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:1px solid #000;height:18px}
 .tree>ul>li::before,.tree>ul>li::after{display:none}
 .tree .b{font-weight:bold}
-@media print{@page{size:A4;margin:0}body{background:#fff}#app{display:block;height:auto}#ed{display:none}#pv{padding:0;overflow:visible}.page{box-shadow:none;margin:0}#pg2{break-before:page}}
+@media print{@page{size:A4;margin:0}body{background:#fff}#app{display:block;height:auto}#ed{display:none}#pv{padding:0;overflow:visible}.page{box-shadow:none;margin:0}.page+.page{break-before:page}#sg{display:none!important}}
+.forms label{display:flex;gap:8px;align-items:center;font-size:14px;color:#111;padding:5px 8px;border:1px solid #cbd5e0;border-radius:6px;margin-top:4px;cursor:pointer}
+.forms input,label.tl input{width:auto}
+.forms label:has(input:checked){background:#e8f1fa;border-color:#0b4f8a}
+#sg{display:none;position:fixed;z-index:20;flex-direction:column;background:#fff;border:1px solid #0b4f8a;border-radius:6px;box-shadow:0 4px 14px #0004;min-width:150px}
+#sg div{padding:7px 12px;cursor:pointer;font-size:15px}#sg div.on{background:#0b4f8a;color:#fff;font-weight:bold}
+.page .bl{display:inline-block;border-bottom:1px solid #000;height:1em;vertical-align:baseline}
+.page .ft.n{font-weight:normal}
+.page .ttl{text-align:center;font-size:16pt;margin:0 0 6mm}
+.page .lh{line-height:2.1}
+.page.f-income{padding:8mm;display:flex}
+.dbl{flex:1;border:4px double #000;padding:var(--mt,14mm) 10mm 10mm}
+.page.f-landless li{margin:0 0 4mm}.page.f-landless p{margin-bottom:4mm}
+.page.f-namechange{line-height:1.9}.page.f-namechange p{margin-bottom:5mm}
+@media screen and (max-width:900px){#app{display:block;height:auto}#ed{border:0}.page{zoom:.5}}
