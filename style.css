@@ -47,3 +47,21 @@ button.g{background:#fff;color:#0b4f8a}button.r{background:#fff;color:#b00;borde
 .page.f-landless li{margin:0 0 4mm}.page.f-landless p{margin-bottom:4mm}
 .page.f-namechange{line-height:1.9}.page.f-namechange p{margin-bottom:5mm}
 @media screen and (max-width:900px){#app{display:block;height:auto}#ed{border:0}.page{zoom:.5}}
+
+/* विवाह अर्ज */
+.page.f-vivah{padding:0;display:flex;align-items:center}
+.page.f-vivah canvas{display:block;width:100%;height:auto}
+#vv fieldset{border:1px solid #cbd5e0;border-radius:8px;margin:10px 0;padding:8px}
+#vv legend{font-weight:bold;color:#0b4f8a}#vv legend small{font-weight:normal;color:#666;margin-left:4px}
+#vv .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px}
+#vv .c2{grid-column:span 2}#vv .c3{grid-column:span 3}#vv .c4{grid-column:span 4}#vv .c6,#vv .sub{grid-column:span 6}
+#vv label.f{display:flex;flex-direction:column;justify-content:flex-end;margin:0;min-width:0}#vv .en{color:#777;font-size:11px}
+#vv .sub{font-size:12px;color:#666;border-top:1px dashed #ccd;padding-top:6px}
+#vv .note{font-size:12px;color:#666;margin:0 0 6px}
+#vv textarea{width:100%;font:inherit;font-size:14px;padding:6px;border:1px solid #bbb;border-radius:5px;resize:vertical}
+#vv .radios{display:flex;gap:6px;flex-wrap:wrap}#vv .radios label{display:flex;gap:4px;align-items:center}#vv .radios input{width:auto}
+#vv .photo{display:flex;gap:8px;align-items:center}#vv .thumb{width:54px;height:62px;flex:none;border:1px dashed #999;border-radius:4px;background:center/cover no-repeat}
+#vv .photo input{min-width:0}
+#vv .age{font-size:12px;color:#2e6b3f}#vv .warn{color:#b00}
+#vv .chip{font-size:10px;color:#0b4f8a;border:1px solid currentColor;border-radius:9px;padding:0 6px}
+#vv details{border-top:1px solid #dde;padding:6px 0}#vv summary{font-weight:bold;cursor:pointer}

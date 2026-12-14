@@ -81,7 +81,7 @@ function render(){
 function commit(){if(tgt&&cur&&cur.sel>=0&&/^[A-Za-z]+$/.test(cur.word))put(tgt,cur,cur.list[cur.sel]);hide()}
 
 document.addEventListener("input",e=>{
- const el=e.target;if(busy||el.tagName!="INPUT"||!["text","search",""].includes(el.getAttribute("type")||""))return;
+ const el=e.target;if(busy||!(el.tagName=="TEXTAREA"||el.tagName=="INPUT"&&["text","search",""].includes(el.getAttribute("type")||"")))return;
  if(/[०-९]/.test(el.value)){const p=el.selectionStart;el.value=digits(el.value);el.setSelectionRange(p,p)}
  if(!on||!el.dataset.mr)return;
  const p=el.selectionStart,last=el.value[p-1];

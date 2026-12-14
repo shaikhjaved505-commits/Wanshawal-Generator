@@ -61,19 +61,27 @@ const FORMS=[
  {id:"n17",title:"नमुना 17 – शपथपत्र (जात पडताळणी)",need:["caste","name","apg","by","age","occ","vil","dist","office","apn","certDate","certNo","place","date"],page:d=>[n17Page(d)]},
  {id:"income",title:"उत्पन्न दाखला स्वयंघोषणापत्र",need:["name","apg","by","age","occ","vil","tal","dist","ad","benName","benRel","ration","years","inc","place","date"],page:d=>[incomePage(d)]},
  {id:"landless",title:"भूमिहीन शपथपत्र (तहसीलदार)",need:["name","apg","vil","tal","dist","place","date"],page:d=>[landlessPage(d)]},
- {id:"namechange",title:"नावात बदल (राजपत्र) शपथपत्र",need:["name","apg","altName","newName","by","age","occ","vil","dist","place","date"],page:d=>[namePage(d)]}];
+ {id:"namechange",title:"नावात बदल (राजपत्र) शपथपत्र",need:["name","apg","altName","newName","by","age","occ","vil","dist","place","date"],page:d=>[namePage(d)]},
+ {id:"vivah",title:"विवाह नोंदणी अर्ज (नमुना 'ड') व प्रमाणपत्र",need:[],page:()=>["","","",""]}];
 
 /* जुन्या जतन केलेल्या फाईल्स */
-function fix(r){const d=r.d;if(!Array.isArray(d.forms))d.forms=d.f2===false?["vansh"]:["vansh","prapatra"];if(d.tal==null)d.tal="बीड"}
+function fix(r){const d=r.d;if(!Array.isArray(d.forms))d.forms=[];if(!d.vivah)d.vivah={};if(d.tal==null)d.tal="बीड"}
 
 /* फक्त निवडलेले नमुने तयार करा */
 function render(){const d=cur.d,L=d.paper=="L",pv=$("pv");
  pv.style.setProperty("--mt",(+d.mt||14)+"mm");pv.style.setProperty("--pw",L?"216mm":"210mm");pv.style.setProperty("--ph",L?"356mm":"297mm");
  $("ps").textContent="@page{size:"+(L?"216mm 356mm":"A4")+";margin:0}";
  pv.innerHTML=FORMS.filter(f=>d.forms.includes(f.id)).flatMap(f=>f.page(d).map((x,i)=>`<div class="page f-${f.id}" id="pg_${f.id}${i||""}">${x}</div>`)).join("")||'<p class="hint">डावीकडून प्रपत्र निवडा.</p>';
- pv.querySelectorAll(".page").forEach(fit);
- const wb=$("warn");if(wb)wb.textContent=wr().join(" • ")}
+ pv.querySelectorAll(".page:not(.f-vivah)").forEach(fit);
+ paintVivah(2,true);
+ const wb=$("warn");if(wb)wb.textContent=(saveFail?["⚠ माहिती जतन होत नाही (साठवण भरली) – Backup घ्या व जुन्या फाईल्स हटवा"]:[]).concat(wr()).join(" • ")}
+function paintVivah(scale,hl){const v=[...document.querySelectorAll(".page.f-vivah")];if(v.length)VIVAH.paint(v,cur.d.vivah,scale,hl)}
+/* प्रिंटसाठी उच्च रिझोल्यूशन */
+addEventListener("beforeprint",()=>paintVivah(4,false));addEventListener("afterprint",()=>paintVivah(2,true));
 
 
 /* सुरुवात */
-recs.forEach(fix);buildEd();draw();
+recs.forEach(fix);
+/* वेबसाईट उघडताना कोणताही अर्ज आधीच निवडलेला नसतो */
+recs.forEach(r=>r.d.forms=[]);
+buildEd();draw();VIVAH.fontsLoaded(()=>paintVivah(2,true));
