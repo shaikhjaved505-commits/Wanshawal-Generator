@@ -129,3 +129,15 @@ function buildEd(){
   h("button",{className:"g",textContent:"नमुना ४ पिढी वंशावळ भरा (सध्याची पुसली जाईल)",onclick:()=>{if(!confirm("सध्याची वंशावळ पुसून नमुना भरायचा?"))return;cur.tree=tpl();buildEd();draw()}}),nodeEd(cur.tree,null,0));
  e.scrollTop=st}
 buildEd();draw();
+
+/* ---- Visitor counter (Abacus free API): every open counts ---- */
+(function(){
+ const B="https://abacus.jasoncameron.dev",NS="vanshavali-bd-9x4k2m";
+ const dt=new Date(),p=n=>String(n).padStart(2,"0"),day=dt.getFullYear()+"-"+p(dt.getMonth()+1)+"-"+p(dt.getDate());
+ document.head.append(h("style",{textContent:"#vc{position:fixed;right:12px;bottom:10px;background:#0b4f8a;color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;z-index:9;opacity:.92}@media print{#vc{display:none!important}}"}));
+ const el=h("div",{id:"vc",textContent:"👁 एकूण भेटी: …"});document.body.append(el);
+ if(!window.fetch)return;
+ const op="hit";
+ const call=k=>fetch(B+"/"+op+"/"+NS+"/"+k).then(r=>r.ok?r.json():{}).then(j=>j.value==null?null:j.value).catch(()=>null);
+ call("total").then(a=>{el.textContent="👁 एकूण भेटी: "+(a==null?"–":a)});
+})();
