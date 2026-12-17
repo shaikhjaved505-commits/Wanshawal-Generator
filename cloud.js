@@ -91,13 +91,15 @@ C.importLocal=()=>{const ids=new Set(recs.map(r=>r.id));let n=0;
 addEventListener("beforeunload",e=>{if(pend.size){flush();e.preventDefault();e.returnValue=""}});
 addEventListener("online",()=>{if(pend.size)flush();else set("☁ ऑनलाइन","ok")});
 addEventListener("offline",()=>set("📴 ऑफलाइन – बदल नेट आल्यावर जतन होतील","wait"));
-/* विश्रांतीनंतर आपोआप लॉगआउट: 30 मिनिटे निष्क्रिय */
-let idle=0;const bump=()=>{clearTimeout(idle);if(C.user)idle=setTimeout(()=>{if(C.user)C.logout()},30*60*1000)};
-["pointerdown","keydown"].forEach(ev=>addEventListener(ev,bump,true));
+/* विश्रांतीनंतर आपोआप लॉगआउट: सर्व टॅब मिळून 30 मिनिटे निष्क्रिय (कोणत्याही टॅबमध्ये काम केले तर वेळ वाढतो) */
+const IDLE=30*60*1000,LA="seva_last_active";let lastW=0;
+const bump=()=>{const n=Date.now();if(n-lastW<3000)return;lastW=n;try{localStorage.setItem(LA,String(n))}catch(e){}};
+["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,bump,true));
+setInterval(()=>{if(!C.user)return;let t=0;try{t=+localStorage.getItem(LA)||0}catch(e){}if(t&&Date.now()-t>IDLE)C.logout()},20000);
 
 lock();
 load().then(f=>{f.u.onAuthStateChanged(f.auth,u=>{
-  if(u){C.user=u;unlock();start();bump()}
+  if(u){C.user=u;unlock();start();if(!localStorage.getItem(LA))bump()}
   else{C.user=null;stop();blankCur();lock()}})})
  .catch(()=>lock("इंटरनेट / Firebase जोडणी तपासा, नंतर पान पुन्हा उघडा"));
 })();
