@@ -23,7 +23,7 @@ function fi(k){const i=h("input",{id:"f_"+k,value:cur.d[k]||"",oninput:e=>{cur.d
 const fl=(l,k)=>[h("label",{textContent:l}),fi(k)];
 dls();
 let saveFail=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({recs,cur:cur.id}));saveFail=false}catch(e){saveFail=true}}
+function save(){const ch=window.CUST?CUST.touch(cur):false;if(window.CLOUD&&CLOUD.on){if(ch)CLOUD.save(cur);return}try{localStorage.setItem(KEY,JSON.stringify({recs,cur:cur.id}));saveFail=false}catch(e){saveFail=true}}
 function reid(n){n.id=uid();n.ch.forEach(reid)}
 function tn(n){
  const r=n.rel||auto(n,CT.PM,CT.H),t=[r?`(${esc(r)})`:"",...(n.h&&!n.tags.includes("प्रमाणपत्र धारक")?["प्रमाणपत्र धारक"]:[]).concat(n.tags).map(x=>`<span class="${BOLDT.includes(x)?"b":""}">(${esc(x)})</span>`)].filter(Boolean).join(" ");
@@ -111,32 +111,32 @@ function nodeEd(n,par,dp,root){
  n.ch.forEach(c=>box.append(nodeEd(c,n,dp+1,root)));return box}
 function buildEd(){
  CT=ctx();const e=$("ed"),st=e.scrollTop;e.innerHTML="";const d=cur.d,S=d.forms,has=(...a)=>a.some(x=>S.includes(x));
- const sel=h("select",{onchange:ev=>{cur=recs.find(r=>r.id==ev.target.value);buildEd();draw()}},recs.map(r=>h("option",{value:r.id,selected:r===cur,textContent:(r.d.name||VIVAH.name(r.d.vivah||{})||"नवीन")+(r.d.caste?" – "+r.d.caste:"")})));
- const imp=h("input",{type:"file",accept:".json",style:"display:none",onchange:ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t).recs.forEach(r=>{if(!recs.find(x=>x.id==r.id))recs.push(r)});recs.forEach(fix);buildEd();draw()}catch(x){alert("फाईल चुकीची आहे")}})}});
- e.append(h("button",{textContent:"🖨 PDF / प्रिंट",style:"width:100%;font-size:16px;padding:10px",onclick:()=>{const w=wr();if(!cur.d.forms.length){alert("आधी किमान एक अर्ज निवडा.");return}if(w.length&&!confirm("सूचना:\n• "+w.join("\n• ")+"\n\nतरीही प्रिंट करायचे?"))return;const o=document.title;document.title="वंशावळ - "+(cur.d.name||"");window.print();document.title=o}}),
+ const imp=h("input",{type:"file",accept:".json",style:"display:none",onchange:ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t).recs.forEach(r=>{if(!recs.find(x=>x.id==r.id))recs.push(r)});recs.forEach(fix);recs.forEach(CUST.adopt);buildEd();draw()}catch(x){alert("फाईल चुकीची आहे")}})}});
+ e.append(h("button",{textContent:"🖨 PDF / प्रिंट",style:"width:100%;font-size:16px;padding:10px",onclick:()=>{const w=wr();if(!cur.d.forms.length){alert("आधी किमान एक अर्ज निवडा.");return}if(w.length&&!confirm("सूचना:\n• "+w.join("\n• ")+"\n\nतरीही प्रिंट करायचे?"))return;CUST.log(cur.d.forms);const o=document.title;document.title="वंशावळ - "+(cur.d.name||"");window.print();document.title=o}}),
   h("p",{className:"hint",textContent:"प्रिंट विंडोत Destination = Save as PDF, Margins = None निवडा."}),
-  h("div",{id:"warn",className:"hint",style:"color:#b00;margin-top:6px"}),h("h2",{textContent:"ग्राहक / फाईल"}),sel,
+  h("div",{id:"warn",className:"hint",style:"color:#b00;margin-top:6px"}),h("h2",{textContent:"ग्राहक शोधा / निवडा"}),CUST.box(),
   h("div",{className:"row"},
    h("button",{className:"g",textContent:"+ नवीन",onclick:()=>{cur=blank();recs.push(cur);buildEd();draw()}}),
    h("button",{className:"g",textContent:"कॉपी",onclick:()=>{const c=JSON.parse(JSON.stringify(cur));c.id=uid();reid(c.tree);if(c.tree2)reid(c.tree2);cur=c;recs.push(c);buildEd();draw()}}),
-   h("button",{className:"r",textContent:"हटवा",onclick:()=>{if(!confirm("ही फाईल हटवायची?"))return;recs=recs.filter(r=>r!==cur);if(!recs.length)recs=[blank()];cur=recs[0];buildEd();draw()}})),
+   h("button",{className:"r",textContent:"हटवा",onclick:()=>{if(!confirm("ही फाईल हटवायची?"))return;CUST.removed(cur);recs=recs.filter(r=>r!==cur);if(!recs.length)recs=[blank()];cur=recs[0];buildEd();draw()}})),
   h("div",{className:"row"},
    h("button",{className:"g",textContent:"Backup (JSON)",onclick:()=>{const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify({recs})],{type:"application/json"})),download:"vanshavali-backup.json"});a.click()}}),
    h("button",{className:"g",textContent:"Restore",onclick:()=>imp.click()}),imp));
  const pick=ids=>{d.forms=FORMS.map(f=>f.id).filter(x=>ids.includes(x));buildEd();draw()};
  e.append(h("h2",{textContent:"१) कोणते प्रपत्र पाहिजे? (निवडलेलेच प्रिंट होतील)"}),
-  h("div",{className:"forms"},FORMS.map(f=>h("label",{},h("input",{type:"checkbox",id:"ck_"+f.id,checked:S.includes(f.id),onchange:ev=>pick(ev.target.checked?[...S,f.id]:S.filter(x=>x!=f.id))}),f.title))),
-  h("div",{className:"row"},h("button",{className:"g",textContent:"सर्व निवडा",onclick:()=>pick(FORMS.map(f=>f.id))}),h("button",{className:"g",textContent:"सर्व काढा",onclick:()=>pick([])})));
+  h("div",{className:"forms"},FORMS.map(f=>h("label",{},h("input",{type:"checkbox",id:"ck_"+f.id,checked:S.includes(f.id),onchange:ev=>pick(ev.target.checked?[...S,f.id]:S.filter(x=>x!=f.id))}),f.title,f.custom&&h("span",{className:"cfb"},h("button",{type:"button",title:"बदला",textContent:"✎",onclick:ev=>{ev.preventDefault();ev.stopPropagation();CF.edit(f.id)}}),h("button",{type:"button",title:"काढा",textContent:"🗑",onclick:ev=>{ev.preventDefault();ev.stopPropagation();CF.remove(f.id)}}))))),
+  h("div",{className:"row"},h("button",{className:"g",textContent:"सर्व निवडा",onclick:()=>pick(FORMS.map(f=>f.id))}),h("button",{className:"g",textContent:"सर्व काढा",onclick:()=>pick([])})),h("button",{className:"g",style:"width:100%;margin-top:6px",textContent:"＋ नवीन अर्ज जोडा (नमुना बघून)",onclick:()=>CF.edit()}));
  if(!S.length){e.append(h("p",{className:"hint",textContent:"माहिती भरण्यासाठी वरून किमान एक प्रपत्र निवडा."}));e.scrollTop=st;return}
 
  const need=new Set(FORMS.filter(f=>S.includes(f.id)).flatMap(f=>f.need));
+ if(S.some(x=>x!="vivah"))["name","vil","ad"].forEach(k=>need.add(k));   /* ग्राहकाची ओळख: शोधासाठी नेहमी */
  if(need.has("inc")){if(d.years!=1)["inc1","inc2"].forEach(k=>need.add(k))}
  const sel2=(label,k,opts,re)=>[h("label",{textContent:label}),h("select",{id:"f_"+k,onchange:ev=>{d[k]=isNaN(ev.target.value)||ev.target.value===""?ev.target.value:+ev.target.value;if(re)buildEd();draw()}},opts.map(([v,t])=>h("option",{value:v,textContent:t,selected:String(d[k]??opts[0][0])==String(v)})))];
  e.append(h("h2",{textContent:"२) माहिती भरा (एकदाच)"}),
   h("label",{className:"bd tl"},h("input",{type:"checkbox",checked:MR.on,onchange:ev=>{MR.on=ev.target.checked}})," इंग्रजीत टाइप करा → मराठी (उदा. shakil → शकील)"),
   h("p",{className:"hint",textContent:"Space / Enter दाबल्यावर ठळक पर्याय भरला जातो. इंग्रजी शब्द तसाच ठेवायचा असल्यास Esc दाबा. मराठी अंक आपोआप इंग्रजी होतात."}));
  const Y=fyears(d);
- [["caste","जात (उदा. आतार)"],["name","प्रतिज्ञक / अर्जदाराचे पूर्ण नाव"],["apg","प्रतिज्ञक"],["fa","वडिलांचे नाव"],["by","जन्म वर्ष (उदा. 1985) – वय आपोआप येईल"],["age","वय"],["ad","आधार क्रमांक"],["occ","व्यवसाय / धंदा"],["vil","राहणार (गाव / पत्ता)"],["tal","तालुका"],["dist","जिल्हा"],["state","राज्य"],["office","उपविभागीय कार्यालय"],["whom","प्रमाणपत्र कोणासाठी"],
+ [["caste","जात (उदा. आतार)"],["name","प्रतिज्ञक / अर्जदाराचे पूर्ण नाव"],["mobile","मोबाईल क्रमांक"],["apg","प्रतिज्ञक"],["fa","वडिलांचे नाव"],["by","जन्म वर्ष (उदा. 1985) – वय आपोआप येईल"],["age","वय"],["ad","आधार क्रमांक"],["occ","व्यवसाय / धंदा"],["vil","राहणार (गाव / पत्ता)"],["tal","तालुका"],["dist","जिल्हा"],["state","राज्य"],["office","उपविभागीय कार्यालय"],["whom","प्रमाणपत्र कोणासाठी"],
   ["altName","कागदपत्रातील दुसरे / वेगळे नाव"],["newName","पुढे वापरायचे नाव (रिकामे = वरील पूर्ण नाव)"],
   ["benName","लाभार्थ्याचे नाव"],["benRel","लाभार्थ्याचे नाते"],["ration","रेशनकार्ड"],["years","उत्पन्न किती वर्षांचे"],["inc3",`सन ${Y[2]} चे वार्षिक उत्पन्न (रुपये)`],["inc2",`सन ${Y[1]} चे उत्पन्न (रुपये)`],["inc1",`सन ${Y[0]} चे उत्पन्न (रुपये)`],
   ["apn","अर्जदार / दाखलाधारकाचे नाव (रिकामे = प्रतिज्ञक स्वतः)"],["certDate","जात दाखला दिल्याचा दिनांक"],["certNo","जात दाखला क्रमांक"],["traits","जातीची वांशिक विशेष लक्षणे (रिकामे = नाही)"],["place","ठिकाण"],["date","दिनांक"]]
@@ -146,12 +146,13 @@ function buildEd(){
   else if(k=="ration")e.append(...sel2(l,k,[["","केशरी/पिवळे/पांढरे (सर्व छापा)"],["केशरी","केशरी"],["पिवळे","पिवळे"],["पांढरे","पांढरे"]]));
   else if(k=="years")e.append(...sel2(l,k,[[3,"तीन वर्ष"],[1,"एक वर्ष"]],true));
   else e.append(...fl(l,k))});
+ CF.extras(S).forEach(([k,l])=>{if(!MRF.includes(k))MRF.push(k);e.append(...fl(l,k))});
 
  if(S.includes("vivah")){
   const box=h("div",{id:"vv"});
   e.append(h("h2",{textContent:"विवाह नोंदणी अर्ज – वर, वधू, साक्षीदार"}),
    h("p",{className:"hint",textContent:"इंग्रजीत नाव भरले की मराठी नाव आपोआप येते. विवाह अर्जाची मूळ (Letter आकार) PDF खालील बटणाने मिळेल."}),
-   h("button",{className:"g",style:"width:100%",textContent:"⬇ फक्त विवाह अर्ज PDF डाउनलोड",onclick:()=>VIVAH.download(d.vivah).catch(()=>alert("PDF तयार करता आली नाही."))}),box);
+   h("button",{className:"g",style:"width:100%",textContent:"⬇ फक्त विवाह अर्ज PDF डाउनलोड",onclick:()=>{CUST.log(["vivah"]);VIVAH.download(d.vivah).catch(()=>alert("PDF तयार करता आली नाही."))}}),box);
   VIVAH.mount(box,d.vivah,draw);
  }
  e.append(h("h2",{textContent:"छपाई (स्टॅम्प पेपरसाठी)"}),h("label",{textContent:"कागद"}),h("select",{onchange:ev=>{cur.d.paper=ev.target.value;draw()}},[["A4","A4"],["L","Legal (216×356)"]].map(([v,t])=>h("option",{value:v,selected:(cur.d.paper||"A4")==v,textContent:t}))),

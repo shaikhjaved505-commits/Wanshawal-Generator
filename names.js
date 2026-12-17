@@ -99,7 +99,7 @@ document.addEventListener("focusout",e=>{if(e.target===tgt)commit();if(e.target.
 addEventListener("scroll",()=>hide(),true);
 document.body.append(box);
 
-window.MR={translit,suggest,digits,
+window.MR={translit,suggest,digits,key:s=>String(s||"").split(/\s+/).filter(Boolean).map(w=>norm(/[\u0900-\u097f]/.test(w)?roman(w):w).replace(/a/g,"")).join(" "),
  get on(){return on},set on(v){on=v;hide();try{localStorage.setItem("vanshavali_translit",v?"1":"0")}catch(e){}},
  text:s=>on?s.replace(/[A-Za-z]+/g,w=>{const r=suggest(w);return r.sel>=0?r.list[r.sel]:w}):s};
 })();

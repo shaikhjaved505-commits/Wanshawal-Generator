@@ -65,3 +65,60 @@ button.g{background:#fff;color:#0b4f8a}button.r{background:#fff;color:#b00;borde
 #vv .age{font-size:12px;color:#2e6b3f}#vv .warn{color:#b00}
 #vv .chip{font-size:10px;color:#0b4f8a;border:1px solid currentColor;border-radius:9px;padding:0 6px}
 #vv details{border-top:1px solid #dde;padding:6px 0}#vv summary{font-weight:bold;cursor:pointer}
+
+/* ===== नवीन रचना ===== */
+:root{--c:#0b4f8a;--c2:#1b7fd0}
+body{background:linear-gradient(160deg,#e6edf5,#f4f1ea)}
+#ed{background:#fbfcfe;border-right:0;box-shadow:2px 0 14px #0b4f8a1f;padding:14px}
+#ed h2{display:flex;align-items:center;gap:8px;margin:20px 0 8px;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,#e3eefa,#fbfcfe);border-left:4px solid var(--c)}
+button{transition:transform .12s,box-shadow .2s,background .2s;background:linear-gradient(135deg,var(--c),var(--c2))}
+button:hover{box-shadow:0 3px 10px #0b4f8a40;transform:translateY(-1px)}button:active{transform:scale(.96)}
+button.g,button.r{background:#fff}button.g:hover{background:#eef5fc}button.r:hover{background:#fff1f1}
+input,select{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--c2);box-shadow:0 0 0 3px #1b7fd033}
+.forms label{transition:background .2s,border-color .2s,transform .12s,box-shadow .2s}
+.forms label:hover{transform:translateX(3px);box-shadow:0 2px 8px #0b4f8a22}
+.forms label:has(input:checked){box-shadow:inset 4px 0 0 var(--c)}
+.forms input{accent-color:var(--c);transform:scale(1.15)}
+.page{border-radius:3px;box-shadow:0 6px 24px #1d2f4a33}
+.page.in{animation:pgin .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+#ed .nd{transition:box-shadow .2s}#ed .nd:hover{box-shadow:0 2px 10px #0b4f8a22}
+#snd{position:fixed;right:150px;bottom:10px;z-index:30;border-radius:16px;font-size:12px;padding:5px 12px;background:#fff;color:var(--c);box-shadow:0 2px 8px #0003}
+#vc{animation:vcp 3s ease-in-out infinite}@keyframes vcp{50%{box-shadow:0 0 0 6px #0b4f8a22}}
+@media print{#snd,#vc{display:none!important}.page,.page.in{animation:none!important;opacity:1!important;transform:none!important;border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== ग्राहक शोध / लॉगिन ===== */
+.cs{position:relative}.who{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#445;margin-bottom:6px}.who button{padding:2px 10px;font-size:12px}
+.sbox{position:relative}
+#csearch{font-size:16px;padding:10px 12px;border:2px solid var(--c2,#1b7fd0);border-radius:10px;background:#fff}
+#cres{display:none;position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;border:1px solid #9bb;border-radius:10px;margin-top:3px;box-shadow:0 8px 24px #0004;max-height:60vh;overflow:auto}
+#cres .rh{font-size:11px;color:#667;padding:5px 12px;background:#f1f5f9}
+#cres .ri{padding:8px 12px;cursor:pointer;border-top:1px solid #eef}#cres .ri b{display:block;font-size:15px}#cres .ri small{color:#556;font-size:12px}
+#cres .ri:hover,#cres .ri.on{background:#e3eefa}
+.curc{margin-top:8px;padding:6px 10px;border-radius:8px;background:#eaf6ee;border-left:4px solid #2e6b3f;font-size:13px}.curc .lb{color:#2e6b3f;margin-right:6px}.curc small{display:block;color:#556}
+.hist{margin-top:6px;font-size:12px}.hist summary{cursor:pointer;color:#0b4f8a}.hist div{padding:2px 0 2px 10px;color:#445}
+#sv{position:fixed;left:14px;bottom:10px;z-index:30;font-size:12px;padding:4px 12px;border-radius:14px;background:#fff;color:#334;box-shadow:0 2px 8px #0003;max-width:60vw}
+#sv.ok{color:#2e6b3f}#sv.wait{color:#9a6200}#sv.err{color:#b00;font-weight:bold}#sv.loc{color:#667}
+#ed{padding-bottom:50px}
+body.locked #app{visibility:hidden}
+#lg{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b4f8a,#1b7fd0)}
+#lg form{width:min(360px,90vw);background:#fff;border-radius:16px;padding:26px;box-shadow:0 12px 40px #0006;display:flex;flex-direction:column;gap:10px}
+#lg .lgt{font-size:22px;font-weight:bold;color:#0b4f8a}#lg .lgs{margin:0;color:#667;font-size:13px}
+#lg input{padding:11px;font-size:16px}#lg button{padding:11px;font-size:16px}
+#lg .lgm{min-height:1.2em;color:#b00;font-size:13px}#lg .lgm.ok{color:#2e6b3f}#lg a{font-size:13px;text-align:center;color:#0b4f8a}
+@media print{#sv,#lg{display:none!important}body.locked #app{visibility:visible}}
+
+/* फोटो अपलोड बंद */
+.photo,[data-photo],[data-clearphoto],[data-thumb]{display:none!important}
+/* नवीन अर्ज */
+.forms label{position:relative}.cfb{margin-left:auto;display:flex;gap:4px}.cfb button{background:none;border:0;cursor:pointer;font-size:14px;padding:2px 5px;border-radius:5px}.cfb button:hover{background:#0b4f8a22}
+#cfm{position:fixed;inset:0;z-index:90;background:#0007;display:flex;align-items:center;justify-content:center;padding:12px}
+.cfc{background:#fff;border-radius:12px;max-width:1000px;width:100%;max-height:94vh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px #0006}
+.cfc h3{margin:0 0 8px;color:#0b4f8a}.cfg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.cfg{grid-template-columns:1fr}}
+.cfc textarea,.cfc input:not([type=checkbox]){width:100%;box-sizing:border-box}.cfc textarea{font-family:inherit;font-size:14px;line-height:1.5}
+.cfch{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.cfch button{font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid #0b4f8a;background:#eef5fc;color:#0b4f8a;cursor:pointer}.cfch .nw{background:#0b4f8a;color:#fff}
+.cfv iframe,.cfv img{width:100%;height:440px;border:1px solid #ccd;border-radius:6px;object-fit:contain;background:#f6f7f9}
+@media print{#cfm{display:none!important}}
+

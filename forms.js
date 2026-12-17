@@ -55,14 +55,15 @@ function n17Page(d){const ap=d.apn||d.name;
 <div class="ft n"><div>ठिकाण :- ${v(d.place,25)}<br>दिनांक :- ${v(d.date,25)}</div><div class="c">शपथपत्र करणाऱ्याची सही<br><br><b>${esc(d.name)}</b></div></div>`}
 
 const FORMS=[
- {id:"vansh",title:"वंशावळ शपथपत्र – जात प्रमाणपत्रासाठी",need:["caste","name","by","age","occ","vil","dist","office","place","date","whom"],page:d=>[vanshPage(d)]},
- {id:"prapatra",title:"प्रपत्र-अ स्वयंघोषणापत्र",need:["name","apg","fa","by","age","ad","occ","vil","place","date"],page:d=>[prapatraPage(d)]},
- {id:"n3",title:"नमुना 3 – वंशावळ शपथपत्र (जात वैधता)",need:["name","apg","fa","by","age","occ","vil","tal","dist","state","traits","place","date"],page:n3Pages},
- {id:"n17",title:"नमुना 17 – शपथपत्र (जात पडताळणी)",need:["caste","name","apg","by","age","occ","vil","dist","office","apn","certDate","certNo","place","date"],page:d=>[n17Page(d)]},
- {id:"income",title:"उत्पन्न दाखला स्वयंघोषणापत्र",need:["name","apg","by","age","occ","vil","tal","dist","ad","benName","benRel","ration","years","inc","place","date"],page:d=>[incomePage(d)]},
- {id:"landless",title:"भूमिहीन शपथपत्र (तहसीलदार)",need:["name","apg","vil","tal","dist","place","date"],page:d=>[landlessPage(d)]},
- {id:"namechange",title:"नावात बदल (राजपत्र) शपथपत्र",need:["name","apg","altName","newName","by","age","occ","vil","dist","place","date"],page:d=>[namePage(d)]},
- {id:"vivah",title:"विवाह नोंदणी अर्ज (नमुना 'ड') व प्रमाणपत्र",need:[],page:()=>["","","",""]}];
+ {id:"vansh",title:"वंशावळ शपथपत्र – जात प्रमाणपत्रासाठी",need:["mobile","caste","name","by","age","occ","vil","dist","office","place","date","whom"],page:d=>[vanshPage(d)]},
+ {id:"prapatra",title:"प्रपत्र-अ स्वयंघोषणापत्र",need:["mobile","name","apg","fa","by","age","ad","occ","vil","place","date"],page:d=>[prapatraPage(d)]},
+ {id:"n3",title:"नमुना 3 – वंशावळ शपथपत्र (जात वैधता)",need:["mobile","name","apg","fa","by","age","occ","vil","tal","dist","state","traits","place","date"],page:n3Pages},
+ {id:"n17",title:"नमुना 17 – शपथपत्र (जात पडताळणी)",need:["mobile","caste","name","apg","by","age","occ","vil","dist","office","apn","certDate","certNo","place","date"],page:d=>[n17Page(d)]},
+ {id:"income",title:"उत्पन्न दाखला स्वयंघोषणापत्र",need:["mobile","name","apg","by","age","occ","vil","tal","dist","ad","benName","benRel","ration","years","inc","place","date"],page:d=>[incomePage(d)]},
+ {id:"landless",title:"भूमिहीन शपथपत्र (तहसीलदार)",need:["mobile","name","apg","vil","tal","dist","place","date"],page:d=>[landlessPage(d)]},
+ {id:"namechange",title:"नावात बदल (राजपत्र) शपथपत्र",need:["mobile","name","apg","altName","newName","by","age","occ","vil","dist","place","date"],page:d=>[namePage(d)]},
+ {id:"vivah",title:"विवाह नोंदणी अर्ज (नमुना 'ड') व प्रमाणपत्र",need:["mobile"],page:()=>["","","",""]}];
+if(window.CF)CF.attach();
 
 /* जुन्या जतन केलेल्या फाईल्स */
 function fix(r){const d=r.d;if(!Array.isArray(d.forms))d.forms=[];if(!d.vivah)d.vivah={};if(d.tal==null)d.tal="बीड"}
