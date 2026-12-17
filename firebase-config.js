@@ -1,11 +1,9 @@
-/* ===== ढगातील (Firebase) माहिती साठवण =====
-   खालील null च्या जागी Firebase चा config चिकटवा (SETUP-मराठी.txt पाहा).
-   null असेल तर वेबसाईट "स्थानिक मोड" मध्ये चालते (माहिती फक्त त्या ब्राउझरमध्ये, लॉगिन नाही).
-
-   उदाहरण:
-   window.FIREBASE_CONFIG = {
-     apiKey: "AIza...", authDomain: "तुमचा-प्रकल्प.firebaseapp.com", projectId: "तुमचा-प्रकल्प",
-     storageBucket: "...", messagingSenderId: "...", appId: "..."
-   };
-*/
-window.FIREBASE_CONFIG = null;
+/* Firebase config (गुप्त नाही; सुरक्षा लॉगिन + Rules मुळे). */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDM3Ad_zCLruk3aNZSuuXz_dw1BjaKfxvo",
+  authDomain: "shifamultiservices-233ca.firebaseapp.com",
+  projectId: "shifamultiservices-233ca",
+  storageBucket: "shifamultiservices-233ca.firebasestorage.app",
+  messagingSenderId: "72647793534",
+  appId: "1:72647793534:web:b5f22eb09f7705cc8b312f"
+};
