@@ -1,6 +1,6 @@
 const TAGS=["निर्गम","टी.सी.","आधार","जात प्रमाणपत्र","जात वैधता प्रमाणपत्र","खरेदीखत","मयत"];
 const BOLDT=["जात वैधता प्रमाणपत्र","प्रमाणपत्र धारक"];
-const RELS=["खा.पंजोबा","खा.पंजोबा","पंजोबा","आजोबा","चु. आजोबा","वडील","चुलते","चु. चुलते","भाऊ","चुलत भाऊ","चुलत बहीण","चु.चु. बहीण","बहीण","स्वतः","मुलगा","मुलगी"];
+const RELS=["पणजोबा","पंजोबा","आजोबा","चु. आजोबा","वडील","चुलते","चु. चुलते","भाऊ","चुलत भाऊ","चुलत बहीण","चु.चु. बहीण","बहीण","स्वतः","मुलगा","मुलगी"];
 const DR=["पंजोबा","आजोबा","वडील","भाऊ"];
 const WH=[["माझे मुला / मुली / स्वत:","माझे मुला / मुलेचे स्वत: चे","मुला / मुली / स्वत: (मूळ फॉरमॅट)"],["माझे मुला","माझे मुलाचे","मुलगा"],["माझे मुली","माझे मुलीचे","मुलगी"],["स्वत:","स्वत:चे","स्वतः"]];
 const KEY="vanshavali_v1",$=i=>document.getElementById(i);
@@ -20,7 +20,7 @@ function dls(){const b=$("dls");b.innerHTML="";HL.forEach(k=>b.append(h("datalis
 function rem(k,v){k=hk(k);v=(v||"").trim();if(!v||!HL.includes(k))return;HI[k]=[v,...(HI[k]||[]).filter(x=>x!=v)].slice(0,40);try{localStorage.setItem("vanshavali_hist",JSON.stringify(HI))}catch(e){}dls()}
 const MRF=["caste","name","fa","occ","vil","tal","dist","office","place","benName","benRel","altName","newName","apn","traits","state"];
 function fi(k){const i=h("input",{id:"f_"+k,value:cur.d[k]||"",oninput:e=>{cur.d[k]=e.target.value;draw()},onchange:e=>rem(k,e.target.value)});if(HL.includes(hk(k)))i.setAttribute("list","dl_"+hk(k));if(MRF.includes(k))i.dataset.mr=1;return i}
-const fl=(l,k)=>[h("label",{textContent:l}),fi(k)];
+const fl=(l,k)=>[h("div",{className:"fld"},h("label",{textContent:l}),fi(k))];
 dls();
 let saveFail=false;
 function save(){const ch=window.CUST?CUST.touch(cur):false;if(window.CLOUD&&CLOUD.on){if(ch)CLOUD.save(cur);return}try{localStorage.setItem(KEY,JSON.stringify({recs,cur:cur.id}));saveFail=false}catch(e){saveFail=true}}
@@ -43,14 +43,14 @@ function vanshPage(d){CT=ctx(cur.tree);const w=WH[d.whom],c=`<b>${esc(d.caste)}<
 <p class="in">करीता हे रक्त नातेसंबंधातील वंशावळी बाबत शपथपत्र लिहुन दिले असून यामध्ये दर्शविलेली वंशावळ ही सत्य व बरोबर असून यामध्ये काही असत्य आढळुन आल्यास त्यास मी भा.द.बी. संहिता कलम 199 / 200 नुसार होणाऱ्या कायदेशीर कार्यवाहीस्तव पात्र राहील.</p>
 <p class="in">करीता हे रक्तनातेसंबंधातील वंशावळी बाबतचे हे शपथपत्र.</p>
 <div class="ft"><div>ठिकाण :- ${esc(d.place)}<br>दिनांक :- ${esc(d.date)}</div><div>प्रतिज्ञक<br>${esc(d.name)}</div></div>`}
-const RG=[["वरची पिढी",["खा.पंजोबा","खा. पंजोबा","पंजोबा","आजोबा","चु. आजोबा","चु.चु. आजोबा"]],["वडिलांची पिढी",["वडील","आई","चुलते","चु. चुलते","आत्या"]],["प्रमाणपत्र धारकाची पिढी",["स्वतः","भाऊ","बहीण","चुलत भाऊ","चुलत बहीण","चु.चु. भाऊ","चु.चु. बहीण"]],["खालची पिढी",["मुलगा","मुलगी","पुतण्या"]]];
+const RG=[["वरची पिढी",["पणजोबा","पंजोबा","आजोबा","चु. आजोबा","चु.चु. आजोबा"]],["वडिलांची पिढी",["वडील","आई","चुलते","चु. चुलते","आत्या"]],["प्रमाणपत्र धारकाची पिढी",["स्वतः","भाऊ","बहीण","चुलत भाऊ","चुलत बहीण","चु.चु. भाऊ","चु.चु. बहीण"]],["खालची पिढी",["मुलगा","मुलगी","पुतण्या"]]];
 const ALLR=RG.flatMap(g=>g[1]);
 function paths(root){const m={};(function f(n,p){m[n.id]=p.concat(n);n.ch.forEach(c=>f(c,m[n.id]))})(root,[]);return m}
 function holder(root){let H;(function f(n){if(n.h&&!H)H=n;n.ch.forEach(f)})(root);return H}
 let CT={};function ctx(root=cur.tree){return{H:holder(root),PM:paths(root)}}
 function auto(n,PM,H){if(!H||n===H)return"";const ph=PM[H.id],px=PM[n.id];let l=0;while(l<ph.length&&l<px.length&&ph[l]===px[l])l++;
  const a=ph.length-l,b=px.length-l,f=n.f,pre=k=>k>0?"चु.".repeat(k)+" ":"";
- if(!b)return a==1&&f?"आई":["","वडील","आजोबा","पंजोबा"][a]||"पूर्वज";
+ if(!b)return a==1&&f?"आई":a>3?"खा.".repeat(a-3)+" पंजोबा":["","वडील","आजोबा","पंजोबा"][a];
  if(!a)return"पाल्य";
  if(a==b)return a>3?"नातेवाईक":(["","","चुलत ","चु.चु. "][a])+(f?"बहीण":"भाऊ");
  if(a-b==1)return pre(a-2)+(f?"आत्या":"चुलते");
@@ -73,7 +73,9 @@ function fit(pg){
  const d=cur.d,tw=pg.querySelector(".tw"),tr=tw&&tw.querySelector(".tree");if(!tr)return;
  const t=h("div",{style:"position:absolute;visibility:hidden;height:100mm"});document.body.append(t);const pm=t.offsetHeight/100;t.remove();
  const lim=((d.paper=="L"?356:297)-3)*pm,bad=()=>pg.lastElementChild.getBoundingClientRect().bottom-pg.getBoundingClientRect().top+14*pm>lim||tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
- let s=+d.scale||1;while(bad()&&s>.3){s=Math.round((s-.03)*100)/100;tw.style.setProperty("--s",s)}}
+ let s=+d.scale||1;const MIN=Math.min(.8,s),wb=()=>tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
+ /* रुंदी बसवण्यासाठी हवे तितके लहान; उंचीसाठी फक्त ०.८ पर्यंत – पुढचा भाग पुढील पानावर जातो (अक्षरे फार लहान होत नाहीत) */
+ while((wb()||(bad()&&s>MIN))&&s>.3){s=Math.round((s-.03)*100)/100;tw.style.setProperty("--s",s)}}
 function prapatraPage(d){
  const u=v=>v?esc(v):"-------------";
  const ag=d.age;
@@ -109,10 +111,15 @@ function nodeEd(n,par,dp,root){
   par&&h("button",{className:"g",textContent:"+ अनेक भाऊ/बहीण",onclick:()=>many(par.ch,i+1)}),par&&h("button",{className:"g",textContent:"←",onclick:mv(-1)}),par&&h("button",{className:"g",textContent:"→",onclick:mv(1)}),
   par&&h("button",{className:"r",textContent:"✕",onclick:()=>{par.ch.splice(i,1);rf()}})));
  n.ch.forEach(c=>box.append(nodeEd(c,n,dp+1,root)));return box}
+let VIEW="entry";
+function doPrint(){const w=wr();if(!cur.d.forms.length){alert("आधी किमान एक अर्ज निवडा.");return}if(w.length&&!confirm("सूचना:\n• "+w.join("\n• ")+"\n\nतरीही प्रिंट करायचे?"))return;CUST.log(cur.d.forms);
+ const go=()=>{const o=document.title;document.title="वंशावळ - "+(cur.d.name||"");window.print();document.title=o};
+ if(VIEW!="prev"){setView("prev");setTimeout(go,150)}else go()}
 function buildEd(){
  CT=ctx();const e=$("ed"),st=e.scrollTop;e.innerHTML="";const d=cur.d,S=d.forms,has=(...a)=>a.some(x=>S.includes(x));
  const imp=h("input",{type:"file",accept:".json",style:"display:none",onchange:ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t).recs.forEach(r=>{if(!recs.find(x=>x.id==r.id))recs.push(r)});recs.forEach(fix);recs.forEach(CUST.adopt);buildEd();draw()}catch(x){alert("फाईल चुकीची आहे")}})}});
- e.append(h("button",{textContent:"🖨 PDF / प्रिंट",style:"width:100%;font-size:16px;padding:10px",onclick:()=>{const w=wr();if(!cur.d.forms.length){alert("आधी किमान एक अर्ज निवडा.");return}if(w.length&&!confirm("सूचना:\n• "+w.join("\n• ")+"\n\nतरीही प्रिंट करायचे?"))return;CUST.log(cur.d.forms);const o=document.title;document.title="वंशावळ - "+(cur.d.name||"");window.print();document.title=o}}),
+ e.append(h("button",{textContent:"🖨 PDF / प्रिंट",style:"width:100%;font-size:16px;padding:10px",onclick:()=>doPrint()}),
+  h("div",{className:"row"},h("button",{className:"g",textContent:"👁 पूर्वावलोकन पाहा",onclick:()=>setView("prev")}),h("button",{className:"g",textContent:"📊 डॅशबोर्ड",onclick:()=>DASH.open()})),
   h("p",{className:"hint",textContent:"प्रिंट विंडोत Destination = Save as PDF, Margins = None निवडा."}),
   h("div",{id:"warn",className:"hint",style:"color:#b00;margin-top:6px"}),h("h2",{textContent:"ग्राहक शोधा / निवडा"}),CUST.box(),
   h("div",{className:"row"},
@@ -131,7 +138,7 @@ function buildEd(){
  const need=new Set(FORMS.filter(f=>S.includes(f.id)).flatMap(f=>f.need));
  if(S.some(x=>x!="vivah"))["name","vil","ad"].forEach(k=>need.add(k));   /* ग्राहकाची ओळख: शोधासाठी नेहमी */
  if(need.has("inc")){if(d.years!=1)["inc1","inc2"].forEach(k=>need.add(k))}
- const sel2=(label,k,opts,re)=>[h("label",{textContent:label}),h("select",{id:"f_"+k,onchange:ev=>{d[k]=isNaN(ev.target.value)||ev.target.value===""?ev.target.value:+ev.target.value;if(re)buildEd();draw()}},opts.map(([v,t])=>h("option",{value:v,textContent:t,selected:String(d[k]??opts[0][0])==String(v)})))];
+ const sel2=(label,k,opts,re)=>[h("div",{className:"fld"},h("label",{textContent:label}),h("select",{id:"f_"+k,onchange:ev=>{d[k]=isNaN(ev.target.value)||ev.target.value===""?ev.target.value:+ev.target.value;if(re)buildEd();draw()}},opts.map(([v,t])=>h("option",{value:v,textContent:t,selected:String(d[k]??opts[0][0])==String(v)}))))];
  e.append(h("h2",{textContent:"२) माहिती भरा (एकदाच)"}),
   h("label",{className:"bd tl"},h("input",{type:"checkbox",checked:MR.on,onchange:ev=>{MR.on=ev.target.checked}})," इंग्रजीत टाइप करा → मराठी (उदा. shakil → शकील)"),
   h("p",{className:"hint",textContent:"Space / Enter दाबल्यावर ठळक पर्याय भरला जातो. इंग्रजी शब्द तसाच ठेवायचा असल्यास Esc दाबा. मराठी अंक आपोआप इंग्रजी होतात."}));

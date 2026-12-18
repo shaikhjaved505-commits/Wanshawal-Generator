@@ -38,7 +38,9 @@ function select(r){
  buildEd();draw();
 }
 function log(ids){const d=cur.d,t=today(),f=ids.map(i=>(FORMS.find(x=>x.id==i)||{}).title).filter(Boolean);if(!f.length)return;
- d.hist=d.hist||[];const l=d.hist[0];if(l&&l.t==t&&l.f.join()==f.join())return;d.hist.unshift({t,f});d.hist=d.hist.slice(0,50);save()}
+ d.hist=d.hist||[];const done=new Set(d.hist.filter(x=>x.t==t).flatMap(x=>x.f)),nf=f.filter(x=>!done.has(x));if(!nf.length)return;
+ const e={t,f:nf};if(window.CLOUD&&CLOUD.user&&CLOUD.user.email)e.u=CLOUD.user.email.split("@")[0];
+ d.hist.unshift(e);d.hist=d.hist.slice(0,80);save()}
 
 function box(){
  const wrap=h("div",{className:"cs"});
