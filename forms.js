@@ -69,7 +69,7 @@ if(window.CF)CF.attach();
 function fix(r){const d=r.d;if(!Array.isArray(d.forms))d.forms=[];if(!d.vivah)d.vivah={};if(d.tal==null)d.tal="बीड"}
 
 /* फक्त निवडलेले नमुने तयार करा */
-function render(){if(VIEW!="prev")return;const d=cur.d,L=d.paper=="L",pv=$("pv");
+function render(){if(VIEW=="dash")return;const d=cur.d,L=d.paper=="L",pv=$("pv");
  pv.style.setProperty("--mt",(+d.mt||14)+"mm");pv.style.setProperty("--pw",L?"216mm":"210mm");pv.style.setProperty("--ph",L?"356mm":"297mm");
  $("ps").textContent="@page{size:"+(L?"216mm 356mm":"A4")+";margin:0}";
  pv.innerHTML=FORMS.filter(f=>d.forms.includes(f.id)).flatMap(f=>f.page(d).map((x,i)=>`<div class="page f-${f.id}" id="pg_${f.id}${i||""}">${x}</div>`)).join("")||'<p class="hint">डावीकडून प्रपत्र निवडा.</p>';

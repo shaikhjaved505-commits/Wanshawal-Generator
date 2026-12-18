@@ -2,19 +2,19 @@
 (function(){
 const B=document.body;
 function mk(id){const d=document.createElement("div");d.id=id;document.body.append(d);return d}
-const fb=mk("fbar"),tb=mk("tbar");
+const fb=mk("fbar");
 function btn(t,cls,fn){const b=document.createElement("button");b.textContent=t;b.className=cls||"";b.onclick=fn;return b}
-window.setView=v=>{
- VIEW=v;B.classList.remove("v-entry","v-prev","v-dash");B.classList.add("v-"+v);
- [fb,tb].forEach(x=>x.innerHTML="");
- const bar=x=>{
-  if(v=="entry")x.append(btn("✔ जतन करा व पूर्वावलोकन","",()=>{draw();setView("prev")}),btn("🖨 PDF / प्रिंट","g",()=>doPrint()),btn("📊 डॅशबोर्ड","g",()=>DASH.open()));
-  else if(v=="prev")x.append(btn("✎ माहिती बदला","g",()=>setView("entry")),btn("🖨 PDF / प्रिंट","",()=>doPrint()),btn("📊 डॅशबोर्ड","g",()=>DASH.open()));
-  else x.append(btn("← माहिती भरा","g",()=>setView("entry")));};
- bar(fb);if(v=="prev")bar(tb);
- if(v=="prev"){render();$("pv").scrollTop=0}
- if(v=="entry"){buildEd();$("ed").scrollTop=0}
- if(v=="dash")scrollTo(0,0);
+window.setView=x=>{
+ const v=x=="dash"?"dash":"split";VIEW=v;B.classList.remove("v-split","v-dash");B.classList.add("v-"+v);
+ fb.innerHTML="";
+ if(v=="split")fb.append(btn("🖨 PDF / प्रिंट","",()=>doPrint()),btn("📊 डॅशबोर्ड","g",()=>DASH.open()));
+ else fb.append(btn("← माहिती भरा","g",()=>setView("split")));
+ if(v=="split"){buildEd();render()}else scrollTo(0,0);
 };
-setView("entry");
+/* ---- डावा (माहिती) भाग ओढून रुंद / अरुंद करा ---- */
+const rz=mk("rz");let w=+localStorage.getItem("edw")||560;
+const setW=n=>{w=Math.max(380,Math.min(Math.round(innerWidth*.7),n));document.documentElement.style.setProperty("--edw",w+"px")};setW(w);
+rz.title="ओढून रुंदी बदला";
+rz.onpointerdown=e=>{e.preventDefault();rz.setPointerCapture(e.pointerId);rz.onpointermove=ev=>setW(ev.clientX);rz.onpointerup=()=>{rz.onpointermove=null;try{localStorage.setItem("edw",w)}catch(x){}}};
+setView("split");
 })();

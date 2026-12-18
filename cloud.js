@@ -63,7 +63,7 @@ function stop(){if(unsubF){unsubF();unsubF=null}if(unsub){unsub();unsub=null}pen
 function pack(r){const {_cloud,_ph,_phSig,...rest}=r,def=blank().d,d={};
  Object.keys(rest.d).forEach(k=>{if(k==="forms"||k==="date")return;if(JSON.stringify(rest.d[k])===JSON.stringify(def[k]))return;d[k]=rest.d[k]});
  return JSON.stringify({...rest,d},function(k,v){if(Array.isArray(this))return v;
-  if(k.endsWith("_photo"))return undefined;if(v===""||v===null||(Array.isArray(v)&&!v.length))return undefined;if((k==="bold"||k==="h")&&v===false)return undefined;return v})}
+  if(k.endsWith("_photo"))return undefined;if(v===""||v===null||(Array.isArray(v)&&!v.length))return undefined;if((k==="bold"||k==="h"||k==="ah")&&v===false)return undefined;return v})}
 function unpack(s){const r=JSON.parse(s);r.d=Object.assign(blank().d,r.d);
  const nd=n=>{n.name=n.name||"";n.rel=n.rel||"";n.tags=n.tags||[];n.bold=!!n.bold;n.ch=(n.ch||[]).map(nd);return n};
  if(r.tree)nd(r.tree);if(r.tree2)nd(r.tree2);return r}

@@ -7,7 +7,7 @@ const KEY="vanshavali_v1",$=i=>document.getElementById(i);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const N=(name="",rel="",tags=[],bold=false)=>({id:uid(),name,rel,tags,bold,ch:[]});
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
-const blank=()=>({id:uid(),d:{office:"बीड",caste:"",name:"",age:"",occ:"",vil:"",tal:"बीड",dist:"बीड",place:"बीड",date:today(),whom:0,scale:1,forms:[],vivah:{}},tree:N("","पंजोबा",[],true)});
+const blank=()=>({id:uid(),d:{office:"बीड",caste:"",name:"",age:"",occ:"",vil:"",tal:"बीड",dist:"बीड",place:"बीड",date:today(),whom:0,scale:1,forms:[],vivah:{}},tree:N("","",[],true)});
 const h=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);k.flat().filter(Boolean).forEach(c=>e.append(c));return e};
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let recs=[],cur;
@@ -100,7 +100,7 @@ function nodeEd(n,par,dp,root){
  const rl=relEd(n);
  const tg=h("div",{className:"tags"},[...TAGS,...(cur.d.forms.includes("n3")?VTAGS:[]),...n.tags.filter(x=>VTAGS.includes(x)&&!cur.d.forms.includes("n3"))].map(t=>h("label",{},h("input",{type:"checkbox",checked:n.tags.includes(t),onchange:e=>{n.tags=e.target.checked?[...n.tags,t]:n.tags.filter(x=>x!=t);draw()}}),t)));
  const cu=h("input",{value:n.tags.filter(x=>!ALLT.includes(x)).join(", "),placeholder:"इतर शेरा (स्वल्पविरामाने)",oninput:e=>{n.tags=n.tags.filter(x=>ALLT.includes(x)).concat(e.target.value.split(",").map(s=>s.trim()).filter(Boolean));draw()}});
- const ck=(l,k,rs)=>h("label",{className:"bd",style:"display:inline-flex;gap:3px;margin-right:10px"},h("input",{type:"checkbox",checked:!!n[k],onchange:e=>{if(k=="h"&&e.target.checked)(function z(m){m.h=false;m.ch.forEach(z)})(root);n[k]=e.target.checked;if(rs)rf();else draw()}}),l);
+ const ck=(l,k,rs)=>h("label",{className:"bd",style:"display:inline-flex;gap:3px;margin-right:10px"},h("input",{type:"checkbox",checked:!!n[k],onchange:e=>{if(k=="h"&&e.target.checked)(function z(m){m.h=false;m.ah=false;m.ch.forEach(z)})(root);if(k=="h")n.ah=false;n[k]=e.target.checked;if(rs)rf();else draw()}}),l);
  const bd=h("div",{},ck("नाव ठळक","bold"),ck("स्त्री","f",1),ck("प्रमाणपत्र धारक","h",1));
  const mv=d=>()=>{const j=i+d;if(j<0||j>=par.ch.length)return;[par.ch[i],par.ch[j]]=[par.ch[j],par.ch[i]];rf()};
  const hi=(k,ph)=>{const x=h("input",{value:n[k]||"",placeholder:ph,oninput:e=>{n[k]=e.target.value;draw()}});if(k=="oc"){x.setAttribute("list","dl_occ");x.onchange=e=>rem("occ",e.target.value)}return x};
@@ -111,15 +111,21 @@ function nodeEd(n,par,dp,root){
   par&&h("button",{className:"g",textContent:"+ अनेक भाऊ/बहीण",onclick:()=>many(par.ch,i+1)}),par&&h("button",{className:"g",textContent:"←",onclick:mv(-1)}),par&&h("button",{className:"g",textContent:"→",onclick:mv(1)}),
   par&&h("button",{className:"r",textContent:"✕",onclick:()=>{par.ch.splice(i,1);rf()}})));
  n.ch.forEach(c=>box.append(nodeEd(c,n,dp+1,root)));return box}
-let VIEW="entry";
+let VIEW="split";
 function doPrint(){const w=wr();if(!cur.d.forms.length){alert("आधी किमान एक अर्ज निवडा.");return}if(w.length&&!confirm("सूचना:\n• "+w.join("\n• ")+"\n\nतरीही प्रिंट करायचे?"))return;CUST.log(cur.d.forms);
  const go=()=>{const o=document.title;document.title="वंशावळ - "+(cur.d.name||"");window.print();document.title=o};
- if(VIEW!="prev"){setView("prev");setTimeout(go,150)}else go()}
+ if(VIEW=="dash"){setView("split");setTimeout(go,200)}else go()}
+/* प्रमाणपत्र धारक आपोआप: नाव-नाते हाताने भरलेले नसलेल्या वंशावळीत शेवटच्या पिढीतील व्यक्ती धारक मानली जाते (नाते आपोआप येतात); हवे तर हाताने बदला */
+function ensureH(root){if(!root)return;let H=null,Hd=0,rel=false,mx=-1,last=null;
+ (function z(n,d){if(n.h&&!H){H=n;Hd=d}if(n.rel)rel=true;if(d>=mx){mx=d;last=n}n.ch.forEach(c=>z(c,d+1))})(root,0);
+ if(H&&!H.ah)return;if(!H&&rel)return;
+ if(H&&Hd<mx){H.h=false;H.ah=false;last.h=true;last.ah=true}else if(!H){last.h=true;last.ah=true}}
 function buildEd(){
+ ensureH(cur.tree);if(cur.tree2)ensureH(cur.tree2);
  CT=ctx();const e=$("ed"),st=e.scrollTop;e.innerHTML="";const d=cur.d,S=d.forms,has=(...a)=>a.some(x=>S.includes(x));
  const imp=h("input",{type:"file",accept:".json",style:"display:none",onchange:ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t).recs.forEach(r=>{if(!recs.find(x=>x.id==r.id))recs.push(r)});recs.forEach(fix);recs.forEach(CUST.adopt);buildEd();draw()}catch(x){alert("फाईल चुकीची आहे")}})}});
  e.append(h("button",{textContent:"🖨 PDF / प्रिंट",style:"width:100%;font-size:16px;padding:10px",onclick:()=>doPrint()}),
-  h("div",{className:"row"},h("button",{className:"g",textContent:"👁 पूर्वावलोकन पाहा",onclick:()=>setView("prev")}),h("button",{className:"g",textContent:"📊 डॅशबोर्ड",onclick:()=>DASH.open()})),
+  h("div",{className:"row"},h("button",{className:"g",textContent:"📊 डॅशबोर्ड",onclick:()=>DASH.open()})),
   h("p",{className:"hint",textContent:"प्रिंट विंडोत Destination = Save as PDF, Margins = None निवडा."}),
   h("div",{id:"warn",className:"hint",style:"color:#b00;margin-top:6px"}),h("h2",{textContent:"ग्राहक शोधा / निवडा"}),CUST.box(),
   h("div",{className:"row"},

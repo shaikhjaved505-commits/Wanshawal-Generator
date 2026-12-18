@@ -19,7 +19,7 @@ button.g{background:#fff;color:#0b4f8a}button.r{background:#fff;color:#b00;borde
 .ft{display:flex;justify-content:space-between;margin-top:14mm;break-inside:avoid;font-weight:bold}
 .tw{break-inside:avoid;margin:4mm 0;overflow:visible}
 .tw h3{text-align:center;font-size:24pt;margin:0}
-.tree{font-size:calc(11pt*var(--s,1));line-height:1.35;display:flex;justify-content:center}
+.tree{font-size:calc(13pt*var(--s,1));line-height:1.35;display:flex;justify-content:center}
 .tree ul{display:flex;justify-content:center;padding:12px 0 0;margin:0;position:relative}
 .tree>ul{padding-top:0}
 .tree li{list-style:none;text-align:center;position:relative;padding:12px 6px 0}
@@ -125,23 +125,15 @@ body.locked #app{visibility:hidden}
 
 @media print{.page{-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 
-/* ===== दृश्ये: माहिती भरा (पूर्ण स्क्रीन) / पूर्वावलोकन / डॅशबोर्ड ===== */
-#fbar,#tbar{position:fixed;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:8px;background:#fffffff2;padding:7px 10px;border-radius:30px;box-shadow:0 4px 18px #0004;backdrop-filter:blur(6px)}
-#fbar{bottom:12px}#tbar{top:10px}#fbar button,#tbar button{padding:9px 18px;border-radius:22px;font-size:14px;white-space:nowrap}
-#tbar:empty{display:none}#dash{display:none}
-#ed .fld label{margin-top:4px}
-@media screen{
- body.v-entry #app,body.v-prev #app{grid-template-columns:1fr}
- body.v-entry #pv{display:none}body.v-prev #ed{display:none}
- body.v-entry #ed{width:100%;max-width:1180px;margin:0 auto;padding:16px 22px 90px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px;align-content:start;border-right:0;background:#fff;min-height:100vh;box-shadow:0 0 14px #0002}
- body.v-entry #ed>*:not(.fld){grid-column:1/-1}
- body.v-entry .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 10px}
- body.v-prev #pv{padding:62px 16px 90px}
- body.v-dash #app{display:none}
- body.v-dash #dash{display:block;max-width:1180px;margin:0 auto;padding:18px 18px 90px}
- body.v-dash #tbar{display:none}
-}
-@media print{#fbar,#tbar{display:none!important}}
+/* ===== दृश्ये: माहिती भाग (रुंदी बदलता येते) + पूर्वावलोकन / डॅशबोर्ड ===== */
+#app{grid-template-columns:var(--edw,560px) 1fr}
+#fbar{position:fixed;left:calc(var(--edw,560px) + (100vw - var(--edw,560px))/2);transform:translateX(-50%);bottom:12px;z-index:40;display:flex;gap:8px;background:#fffffff2;padding:7px 10px;border-radius:30px;box-shadow:0 4px 18px #0004;backdrop-filter:blur(6px)}
+#fbar button{padding:9px 18px;border-radius:22px;font-size:14px;white-space:nowrap}
+#rz{position:fixed;top:0;bottom:0;left:calc(var(--edw,560px) - 4px);width:9px;cursor:col-resize;z-index:35;touch-action:none}#rz:hover{background:#0b4f8a33}
+#pv{padding-bottom:80px}#dash{display:none}
+body.v-dash #fbar{left:50%}body.v-dash #rz{display:none}
+@media screen{body.v-dash #app{display:none}body.v-dash #dash{display:block;max-width:1180px;margin:0 auto;padding:18px 18px 90px}}
+@media print{#fbar,#rz{display:none!important}}
 /* डॅशबोर्ड */
 #dash .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#dash h1{margin:0;font-size:24px;color:#0b4f8a}
 #dash .dbt{display:flex;gap:8px}#dash .dnote{font-size:12px;color:#667;margin:4px 0 10px}
