@@ -48,7 +48,7 @@ function start(){
    CUST.base(r)});
   recs=recs.filter(r=>!(r===cur&&false));
   const sb=document.getElementById("csearch");if(sb&&document.activeElement===sb)sb.oninput&&sb.oninput();
-  if(!pend.size)set(navigator.onLine?"☁ ढगाशी जोडलेले ("+recs.filter(CUST.meaningful).length+" ग्राहक)":"📴 ऑफलाइन","ok")},
+  if(!pend.size)set(navigator.onLine?"☁ Cloud-connected ("+recs.filter(CUST.meaningful).length+" ग्राहक)":"📴 ऑफलाइन","ok")},
   err=>set("⚠ माहिती लोड झाली नाही: "+(err.code||""),"err"));
 }
 function syncForms(){
@@ -87,7 +87,7 @@ function localRecs(){try{return (JSON.parse(localStorage.getItem(KEY))||{}).recs
 C.localCount=()=>{const ids=new Set(recs.map(r=>r.id));const n=localRecs().filter(r=>r&&r.d&&!ids.has(r.id)&&CUST.meaningful(r)).length;return n||0};
 C.importLocal=()=>{const ids=new Set(recs.map(r=>r.id));let n=0;
  localRecs().forEach(r=>{if(!r||!r.d||ids.has(r.id)||!CUST.meaningful(r))return;fix(r);r.d.forms=[];recs.push(r);CUST.base(r);C.save(r);n++});
- buildEd();alert(n+" ग्राहक ढगात चढवले जात आहेत.")};
+ buildEd();alert(n+" Customers are being moved to the cloud.")};
 addEventListener("beforeunload",e=>{if(pend.size){flush();e.preventDefault();e.returnValue=""}});
 addEventListener("online",()=>{if(pend.size)flush();else set("☁ ऑनलाइन","ok")});
 addEventListener("offline",()=>set("📴 ऑफलाइन – बदल नेट आल्यावर जतन होतील","wait"));
