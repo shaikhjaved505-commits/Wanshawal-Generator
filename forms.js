@@ -55,7 +55,7 @@ function n17Page(d){const ap=d.apn||d.name;
 <div class="ft n"><div>ठिकाण :- ${v(d.place,25)}<br>दिनांक :- ${v(d.date,25)}</div><div class="c">शपथपत्र करणाऱ्याची सही<br><br><b>${esc(d.name)}</b></div></div>`}
 
 const FORMS=[
- {id:"vansh",title:"वंशावळ शपथपत्र – जात प्रमाणपत्रासाठी",need:["mobile","caste","name","by","age","occ","vil","dist","office","place","date","whom"],page:d=>[vanshPage(d)]},
+ {id:"vansh",title:"वंशावळ शपथपत्र – जात प्रमाणपत्रासाठी",need:["mobile","caste","name","by","age","occ","vil","dist","office","place","date","whom"],page:vanshPages},
  {id:"prapatra",title:"प्रपत्र-अ स्वयंघोषणापत्र",need:["mobile","name","apg","fa","by","age","ad","occ","vil","place","date"],page:d=>[prapatraPage(d)]},
  {id:"n3",title:"नमुना 3 – वंशावळ शपथपत्र (जात वैधता)",need:["mobile","name","apg","fa","by","age","occ","vil","tal","dist","state","traits","place","date"],page:n3Pages},
  {id:"n17",title:"नमुना 17 – शपथपत्र (जात पडताळणी)",need:["mobile","caste","name","apg","by","age","occ","vil","dist","office","apn","certDate","certNo","place","date"],page:d=>[n17Page(d)]},
@@ -69,11 +69,12 @@ if(window.CF)CF.attach();
 function fix(r){const d=r.d;if(!Array.isArray(d.forms))d.forms=[];if(!d.vivah)d.vivah={};if(d.tal==null)d.tal="बीड"}
 
 /* फक्त निवडलेले नमुने तयार करा */
-function render(){if(VIEW=="dash")return;const d=cur.d,L=d.paper=="L",pv=$("pv");
+function render(sp){if(VIEW=="dash")return;VSPLIT=!!sp;const d=cur.d,L=d.paper=="L",pv=$("pv");
  pv.style.setProperty("--mt",(+d.mt||14)+"mm");pv.style.setProperty("--pw",L?"216mm":"210mm");pv.style.setProperty("--ph",L?"356mm":"297mm");
  $("ps").textContent="@page{size:"+(L?"216mm 356mm":"A4")+";margin:0}";
  pv.innerHTML=FORMS.filter(f=>d.forms.includes(f.id)).flatMap(f=>f.page(d).map((x,i)=>`<div class="page f-${f.id}" id="pg_${f.id}${i||""}">${x}</div>`)).join("")||'<p class="hint">डावीकडून प्रपत्र निवडा.</p>';
  pv.querySelectorAll(".page:not(.f-vivah)").forEach(fit);
+ if(!sp&&pv.querySelector("#pg_vansh[data-ov]"))return render(true);
  paintVivah(2,true);
  const wb=$("warn");if(wb)wb.textContent=(saveFail?["⚠ माहिती जतन होत नाही (साठवण भरली) – Backup घ्या व जुन्या फाईल्स हटवा"]:[]).concat(wr()).join(" • ")}
 function paintVivah(scale,hl){const v=[...document.querySelectorAll(".page.f-vivah")];if(v.length)VIVAH.paint(v,cur.d.vivah,scale,hl)}

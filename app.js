@@ -31,6 +31,11 @@ function tn(n){
 function draw(){
  const d=cur.d;{const m=dg(d.date).match(/(\d{4})\s*$/),y=m?+m[1]:new Date().getFullYear(),b=dg(d.by).trim();if(/^\d{4}$/.test(b)){d.age=String(y-b);const a=$("f_age");if(a)a.value=d.age}}save();render()}
 /* मूळ जात प्रमाणपत्र वंशावळ शपथपत्र — मजकूर व रचना पूर्वीप्रमाणेच */
+let VSPLIT=false;
+function vanshPages(d){const s=vanshPage(d);
+ /* १ पानावर बसली तर १ पान (अक्षरे लहान न करता); जास्त पिढ्या असतील तर नमुना ३ सारखी – पान १ वंशावळ, पान २ उर्वरित + सही */
+ if(!VSPLIT)return[s];
+ const j=s.indexOf('<p class="in">वरील प्रमाणे');return[s.slice(0,j)+'<p style="text-align:right;margin-top:8mm">P. T. O.</p>',s.slice(j)]}
 function vanshPage(d){CT=ctx(cur.tree);const w=WH[d.whom],c=`<b>${esc(d.caste)}</b>`;
  return `<p class="c"><b><u>:: शपथपत्र ::</u></b></p>
 <p style="margin-top:6mm">प्रति,</p><p style="margin-left:14mm"><b>मा. उपविभागीय अधिकारी साहेब,</b></p>
@@ -72,10 +77,11 @@ function wr(){const d=cur.d,w=[],S=d.forms,has=(...a)=>a.some(x=>S.includes(x));
 function fit(pg){
  const d=cur.d,tw=pg.querySelector(".tw"),tr=tw&&tw.querySelector(".tree");if(!tr)return;
  const t=h("div",{style:"position:absolute;visibility:hidden;height:100mm"});document.body.append(t);const pm=t.offsetHeight/100;t.remove();
- const lim=((d.paper=="L"?356:297)-3)*pm,bad=()=>pg.lastElementChild.getBoundingClientRect().bottom-pg.getBoundingClientRect().top+14*pm>lim||tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
- let s=+d.scale||1;const MIN=Math.min(.8,s),wb=()=>tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
+ const lim=((d.paper=="L"?356:297)-3)*pm,hb=()=>pg.lastElementChild.getBoundingClientRect().bottom-pg.getBoundingClientRect().top+14*pm>lim,bad=()=>hb()||tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
+ let s=+d.scale||1;const single=pg.id=="pg_vansh"&&!VSPLIT,MIN=single?s:Math.min(.8,s),wb=()=>tr.firstElementChild.getBoundingClientRect().width>tr.clientWidth+1;
  /* रुंदी बसवण्यासाठी हवे तितके लहान; उंचीसाठी फक्त ०.८ पर्यंत – पुढचा भाग पुढील पानावर जातो (अक्षरे फार लहान होत नाहीत) */
- while((wb()||(bad()&&s>MIN))&&s>.3){s=Math.round((s-.03)*100)/100;tw.style.setProperty("--s",s)}}
+ while((wb()||(bad()&&s>MIN))&&s>.3){s=Math.round((s-.03)*100)/100;tw.style.setProperty("--s",s)}
+ if(single&&hb())pg.dataset.ov="1"}
 function prapatraPage(d){
  const u=v=>v?esc(v):"-------------";
  const ag=d.age;

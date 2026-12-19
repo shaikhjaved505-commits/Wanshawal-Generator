@@ -130,7 +130,7 @@ body.locked #app{visibility:hidden}
 #fbar{position:fixed;left:calc(var(--edw,560px) + (100vw - var(--edw,560px))/2);transform:translateX(-50%);bottom:12px;z-index:40;display:flex;gap:8px;background:#fffffff2;padding:7px 10px;border-radius:30px;box-shadow:0 4px 18px #0004;backdrop-filter:blur(6px)}
 #fbar button{padding:9px 18px;border-radius:22px;font-size:14px;white-space:nowrap}
 #rz{position:fixed;top:0;bottom:0;left:calc(var(--edw,560px) - 4px);width:9px;cursor:col-resize;z-index:35;touch-action:none}#rz:hover{background:#0b4f8a33}
-#pv{padding-bottom:80px}#dash{display:none}
+@media screen{#pv{padding-bottom:80px}}#dash{display:none}
 body.v-dash #fbar{left:50%}body.v-dash #rz{display:none}
 @media screen{body.v-dash #app{display:none}body.v-dash #dash{display:block;max-width:1180px;margin:0 auto;padding:18px 18px 90px}}
 @media print{#fbar,#rz{display:none!important}}
